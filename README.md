@@ -1,5 +1,3 @@
-# ROS1-TURTLEBOT-Waffle-Pi--Portfolio
-A portfolio showcasing an autonomous TurtleBot3 robotics project using ROS, Python and YOLOv4, featuring person detection, autonomous navigation, object recognition, sensor fusion and SMACH-based behavioural control, demonstrated through physical robot experiments and RViz simulations.
 
 # TurtleBot3 Autonomous Object Retrieval — Portfolio
 
@@ -17,8 +15,7 @@ The project supports both physical TurtleBot3 hardware and simulated environment
 
 The physical TurtleBot3 rotates to search for a person, detects the target using YOLOv4, estimates their position using camera and LiDAR data, and autonomously approaches them while maintaining an appropriate stopping distance.
 
-![Real-World Demonstration]<img width="800" height="450" alt="12142-1-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/32897c0f-b0a0-4221-9df1-0ef9ca536ac2" />
-
+<img width="800" height="450" alt="Real-World Robot Demonstration" src="https://github.com/user-attachments/assets/32897c0f-b0a0-4221-9df1-0ef9ca536ac2" />
 
 ### 2. Simulation and Object Recognition
 
@@ -28,10 +25,7 @@ The robot navigates towards a person, receives an object request through a ROS s
 
 The system coordinates navigation, object searching, recognition and retrieval through a SMACH state machine.
 
-![Simulation Demonstration]<img width="480" height="853" alt="12144-1-ezgif com-video-to-gif-converter (1)" src="https://github.com/user-attachments/assets/46c26351-a8e0-4599-89e6-cb18c6717739" />
-
-
-
+<img width="480" height="853" alt="Simulation and Object Recognition" src="https://github.com/user-attachments/assets/46c26351-a8e0-4599-89e6-cb18c6717739" />
 
 ## Technical Implementation
 
