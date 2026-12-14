@@ -5,100 +5,61 @@
 
 A robotics coursework project developed at King's College London in 2026, focusing on autonomous navigation, computer vision, robotic control and human-robot interaction.
 
-The system integrates ROS, YOLOv4 and sensor data to detect people, autonomously approach them, recognise requested objects and execute an object retrieval workflow.
-
-The project supports both physical TurtleBot3 hardware and simulated environments.
+The system integrates ROS and YOLOv4 to detect and approach people, recognise requested objects and execute an autonomous object retrieval workflow.
 
 ## Project Demonstration
 
 ### 1. Real-World Robot Demonstration
 
-The physical TurtleBot3 rotates to search for a person, detects the target using YOLOv4, estimates their position using camera and LiDAR data, and autonomously approaches them while maintaining an appropriate stopping distance.
+The TurtleBot3 rotates to search for a person, estimates their position using camera and LiDAR data, and autonomously approaches them using closed-loop motion control.
 
 <img width="800" height="450" alt="Real-World Robot Demonstration" src="https://github.com/user-attachments/assets/32897c0f-b0a0-4221-9df1-0ef9ca536ac2" />
 
 ### 2. Simulation and Object Recognition
 
-The simulated environment is visualised using RViz.
+The robot detects and approaches a person, receives an object request and uses YOLOv4 to recognise the requested object. The simulation is visualised using RViz.
 
-The robot navigates towards a person, receives an object request through a ROS service, and uses YOLOv4 to identify the requested object.
-
-The system coordinates navigation, object searching, recognition and retrieval through a SMACH state machine.
-
-<img width="480" height="853" alt="Simulation and Object Recognition" src="https://github.com/user-attachments/assets/46c26351-a8e0-4599-89e6-cb18c6717739" />
+<img width="480" height="853" alt="Simulation Demonstration" src="https://github.com/user-attachments/assets/46c26351-a8e0-4599-89e6-cb18c6717739" />
 
 ## Technical Implementation
 
-### Computer Vision and Object Detection
+### Computer Vision
 
 - Integrated YOLOv4 and OpenCV for person and object recognition.
-- Processed camera images and extracted bounding boxes, object categories and confidence scores.
-- Implemented continuous image processing in a separate thread to support concurrent perception and movement.
+- Implemented concurrent image processing and robot movement using multithreading.
 
-### Sensor Fusion and Position Estimation
+### Position Estimation and Motion Control
 
-- Combined camera detections, LiDAR measurements and odometry to estimate the person's position.
-- Used TF2 coordinate transformations to convert detected positions between reference frames.
+- Combined visual detections, sensor data and odometry to estimate target positions.
 - Compensated for object detection latency using timestamped odometry data.
-
-### Autonomous Motion Control
-
-- Implemented proportional control for linear and angular velocities.
-- Published movement commands through the ROS `/cmd_vel` topic.
-- Developed adaptive rotational search behaviour based on YOLO processing speed.
-- Implemented automatic stopping, target confirmation and position correction.
-- Configured the robot to stop between 0.5 and 1.0 metres from the detected person.
+- Implemented proportional control to regulate linear and angular velocities based on distance and heading errors.
 
 ### Behavioural Control
 
-Implemented a SMACH state machine to coordinate the following workflow:
+Implemented a finite state machine (FSM) using SMACH to coordinate the robot's autonomous behaviour:
 
-1. Wait for a user's call.
-2. Navigate to the designated room.
-3. Detect and approach the person.
-4. Receive an object request.
-5. Search for and recognise the requested object.
-6. Return to the recorded observation position.
-7. Execute the collection service.
-8. Return to the person and announce delivery.
+1. Receive a user call, navigate and approach the person.
+2. Receive an object request and search for the requested object.
+3. Recognise the object and execute the collection service.
+4. Return to the person and announce delivery.
 
 ### Object Memory
 
-The system records previously recognised objects alongside the robot's position, orientation and observation timestamps.
+Implemented an object memory mechanism that records previous object observations and their corresponding robot positions, allowing the robot to revisit known observation locations without repeating unnecessary searches.
 
-This allows the robot to revisit known observation positions rather than repeatedly searching the entire environment.
+### ROS Communication
 
-### ROS Communication Architecture
-
-- Topics for sensor data, observations and velocity commands.
-- Services for object requests and detection results.
-- Actions for autonomous navigation and person-approaching behaviour.
-- SMACH for high-level task coordination.
+Used ROS topics, services and actions to coordinate perception, navigation and behavioural control.
 
 ## Technology Stack
 
 - Python
-- ROS 1
-- TurtleBot3 Waffle Pi
-- YOLOv4 / Darknet
-- OpenCV
-- LiDAR
-- SMACH
-- TF2
-- RViz
-- Catkin
 - Linux
-
-## Skills Demonstrated
-
-- Robotics Software Development
-- Autonomous Navigation
-- Closed-Loop Motion Control
-- Computer Vision
-- Sensor Fusion
-- Concurrent Programming
-- Finite-State Machines
-- Human-Robot Interaction
+- ROS 1
+- YOLOv4
+- OpenCV
+- SMACH
+- RViz
 
 ## Project Availability
 
